@@ -268,6 +268,10 @@ Sniply uses Neon PostgreSQL for production persistence.
    - `REDIS_URL`: Your Redis service connection string (e.g., Upstash Redis).
    - `ADMIN_BOOTSTRAP_PASSWORD`: Strong password for the initial admin account.
 
+### Custom short links
+
+Connect a domain you control to the **sniply-api** web service in Render under Settings → Custom Domains. Configure DNS and verify HTTPS and a known redirect before enabling it. For example, once verified, set `SHORT_LINK_ORIGIN=https://sniply.link` in the API environment and redeploy. The API, dashboard and QR codes will use the new domain with existing codes. Keep the Render address enabled for old links. Remove the variable to revert.
+
 ### Health checks
 
 Set the Render health check path for `sniply-api` to `/health` (already set in `render.yaml`). Docker uses the same path. Both `/health` and `/api/v1/health` bypass Flask-Limiter so repeated probes cannot exhaust the request quota. Other routes retain their limits.

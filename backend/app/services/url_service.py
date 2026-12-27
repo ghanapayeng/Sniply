@@ -1,7 +1,7 @@
 from datetime import datetime, timezone, timedelta
 from typing import Optional, Tuple, Dict, Any
 from sqlalchemy import or_, desc, asc
-from flask import current_app, has_request_context, request
+from flask import current_app, has_app_context, has_request_context, request
 from backend.app.extensions import db
 from backend.app.models.url import URL
 from backend.app.models.user import User
@@ -13,16 +13,15 @@ from backend.app.services.security_service import SecurityService
 
 
 def get_effective_base_url() -> str:
-    """Return live request host URL if in request context, otherwise configured BASE_URL."""
-    if has_request_context():
-        try:
-            return request.host_url.rstrip("/")
-        except Exception:
-            pass
-    try:
-        return current_app.config.get("BASE_URL", "").rstrip("/")
-    except Exception:
+    """Use the verified short domain when configured, otherwise retain the live host."""
+    if not has_app_context():
         return ""
+    origin = current_app.config.get("SHORT_LINK_ORIGIN", "")
+    if origin:
+        return origin.rstrip("/")
+    if has_request_context():
+        return request.host_url.rstrip("/")
+    return current_app.config.get("BASE_URL", "").rstrip("/")
 
 
 class URLService:

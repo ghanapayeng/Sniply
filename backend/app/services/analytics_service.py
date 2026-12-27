@@ -5,6 +5,7 @@ from backend.app.extensions import db
 from backend.app.models.url import URL
 from backend.app.models.click_event import ClickEvent
 from backend.app.services.security_service import SecurityService
+from backend.app.services.url_service import get_effective_base_url
 
 
 class AnalyticsService:
@@ -108,8 +109,8 @@ class AnalyticsService:
             "total_clicks": total_clicks,
             "active_links": active_links,
             "expired_links": expired_links,
-            "top_links": [u.to_dict() for u in top_links],
-            "recent_links": [u.to_dict() for u in recent_links],
+            "top_links": [u.to_dict(base_url=get_effective_base_url()) for u in top_links],
+            "recent_links": [u.to_dict(base_url=get_effective_base_url()) for u in recent_links],
             "daily_clicks": daily_clicks,
         }
 
@@ -201,7 +202,7 @@ class AnalyticsService:
             timeline.append({"date": d_str, "clicks": timeline_map.get(d_str, 0)})
 
         return {
-            "url": url_obj.to_dict(),
+            "url": url_obj.to_dict(base_url=get_effective_base_url()),
             "total_clicks": total_clicks,
             "unique_visitors": unique_visitors,
             "browsers": [{"name": b.name, "count": b.count} for b in browsers],

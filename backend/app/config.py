@@ -39,6 +39,7 @@ class BaseConfig:
     RATELIMIT_HEADERS_ENABLED = True
 
     # Application URLs
+    SHORT_LINK_ORIGIN = os.getenv("SHORT_LINK_ORIGIN", "").strip().rstrip("/")
     BASE_URL = os.getenv("BASE_URL", "http://localhost:5000").rstrip("/")
     FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3000").rstrip("/")
     
