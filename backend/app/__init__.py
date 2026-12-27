@@ -63,6 +63,7 @@ def create_app(config_name: str | None = None) -> Flask:
     # Health Check Endpoint (used by Render, Docker, monitoring)
     @app.route("/health", methods=["GET"])
     @app.route("/api/v1/health", methods=["GET"])
+    @limiter.exempt
     def health_check():
         db_status = "healthy"
         try:

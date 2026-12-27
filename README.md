@@ -268,6 +268,12 @@ Sniply uses Neon PostgreSQL for production persistence.
    - `REDIS_URL`: Your Redis service connection string (e.g., Upstash Redis).
    - `ADMIN_BOOTSTRAP_PASSWORD`: Strong password for the initial admin account.
 
+### Health checks
+
+Set the Render health check path for `sniply-api` to `/health` (already set in `render.yaml`). Docker uses the same path. Both `/health` and `/api/v1/health` bypass Flask-Limiter so repeated probes cannot exhaust the request quota. Other routes retain their limits.
+
+Run `curl -i https://sniply-api-go5h.onrender.com/health` after deployment. Expect HTTP 200 when the database responds. A failed database check returns HTTP 503. An unavailable Redis client reports `"cache": "degraded"` without failing the check.
+
 ---
 
 ## REST API Reference
@@ -303,7 +309,7 @@ All API routes are prefixed with `/api/v1`.
 | `DELETE` | `/api/v1/admin/domains/{domain}` | Remove domain from blacklist | Admin |
 | `GET` | `/api/v1/admin/audit-logs` | Security audit trail | Admin |
 | `GET` | `/{short_code}` | High-speed link redirection | No |
-| `GET` | `/health` | Application healthcheck | No |
+| `GET` | `/health`, `/api/v1/health` | Application health check | No |
 
 ---
 
