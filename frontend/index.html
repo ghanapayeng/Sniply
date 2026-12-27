@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sniply — Make Your Links Shorter. Share Them Smarter.</title>
-  <meta name="description" content="Sniply is a modern, enterprise-grade URL shortener with real-time analytics, custom aliases, QR codes, and sub-millisecond redirection.">
+  <title>Sniply — Short links and QR codes</title>
+  <meta name="description" content="Shorten a URL, download a QR code, and track clicks with Sniply.">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
-<body>
+<body class="landing">
   <!-- Navigation Header -->
   <header class="navbar">
     <div class="nav-container">
       <a href="/index.html" class="nav-brand">
-        <div class="brand-icon">✂</div>
-        <span>Snip<span style="color: var(--primary);">ly</span></span>
+        <div class="brand-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+        Sniply
       </a>
 
       <nav class="nav-links">
         <a href="#features" class="nav-link">Features</a>
-        <a href="#about" class="nav-link">About</a>
+        <a href="#shortener-form" class="nav-link">Shorten a link</a>
       </nav>
 
       <div class="nav-actions">
@@ -32,24 +32,46 @@
     </div>
   </header>
 
-  <!-- Main Hero Area (Screenshot Layout Reference) -->
   <main class="hero-section">
-    <h1 class="hero-heading">Make Your Links Shorter. Share Them Smarter.</h1>
-    <p class="hero-description">
-      Sniply helps you create short links, manage your URLs, and understand how your audience interacts with them.
-    </p>
+    <svg class="sketch scissors" viewBox="0 0 220 200" aria-hidden="true">
+      <path d="M-5 169Q104 184 58 124C14 72 3 174 115 110L233 42" stroke-dasharray="6 8"/>
+      <g transform="translate(116 108) rotate(-28)">
+        <path fill="#fff" d="M-30 12L69 -20Q65 -5 11 3L-26 21Z"/>
+        <path fill="#fff" d="M-30 -12L69 20Q65 5 11 -3L-26 -21Z"/>
+        <g fill="#ff9977">
+          <ellipse cx="-39" cy="20" rx="22" ry="15" transform="rotate(-20 -39 20)"/>
+          <ellipse cx="-39" cy="-20" rx="22" ry="15" transform="rotate(20 -39 -20)"/>
+        </g>
+        <g fill="var(--bg-main)">
+          <ellipse cx="-39" cy="20" rx="12" ry="7" transform="rotate(-20 -39 20)"/>
+          <ellipse cx="-39" cy="-20" rx="12" ry="7" transform="rotate(20 -39 -20)"/>
+        </g>
+        <circle r="5" fill="#ffd563"/>
+      </g>
+      <path d="M92 52l-5 -14M79 59l-13 -9M184 122l15 5M180 132l7 11"/>
+    </svg>
+    <svg class="sketch plane" viewBox="0 0 230 200" aria-hidden="true">
+      <path d="M12 206C174 187 191 99 148 119S185 224 242 126M60 142L112 87" stroke-dasharray="6 8"/>
+      <path fill="#bca5ff" d="M49 55L194 13L146 125L114 87L86 105L88 72Z"/>
+      <path fill="#fff" d="M49 55L194 13L88 72Z"/>
+      <path fill="#7650f8" d="M86 105L104 76L194 13L88 72Z"/>
+      <path d="M104 76L114 87M42 106l26 -19M53 114l13 -10"/>
+      <path fill="#ffda62" d="M28 5q1 17 16 18q-15 2 -16 18q-2 -16 -16 -18q14 -1 16 -18Z"/>
+    </svg>
+    <h1 class="hero-heading">Long links, <em>cut short.</em></h1>
+    <p class="hero-description">Turn any URL into a short link and a QR code.<br>No account needed.</p>
 
     <!-- Shortener Input Card -->
     <div class="shortener-card">
       <form id="shortener-form">
         <div class="shortener-form-row">
           <div class="url-input-wrapper">
-            <span class="url-input-icon">🔗</span>
+            <span class="url-input-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
             <input 
               type="url" 
               id="url-input" 
               class="url-input" 
-              placeholder="Paste your long URL here (e.g. https://example.com/long-article...)" 
+              aria-label="Destination URL" placeholder="Paste your long URL here"
               required
               autocomplete="off"
             >
@@ -60,10 +82,10 @@
         </div>
 
         <!-- Advanced Options Toggle -->
-        <div class="options-toggle" id="options-toggle">
-          <span class="toggle-icon">▾</span>
-          <span>Advanced options (custom alias, expiration)</span>
-        </div>
+        <button type="button" class="options-toggle" id="options-toggle" aria-controls="advanced-options" aria-expanded="false">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M13 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></svg>
+          Link settings <span class="toggle-icon" aria-hidden="true">▾</span>
+        </button>
 
         <!-- Collapsible Advanced Options -->
         <div class="advanced-options-panel collapsed" id="advanced-options">
@@ -94,9 +116,9 @@
       </form>
 
       <!-- Shortened Result Card -->
-      <div id="result-box" class="result-box">
+      <div id="result-box" class="result-box" aria-live="polite">
         <div class="result-header">
-          <span class="result-title">🎉 Your shortened link is ready!</span>
+          <span class="result-title">Your short link is ready</span>
           <span id="expiry-note" style="font-size: 0.85rem; color: var(--text-muted);"></span>
         </div>
 
@@ -110,7 +132,7 @@
 
         <!-- QR Code Row -->
         <div class="qr-preview-wrapper">
-          <img id="qr-code-img" class="qr-preview-img" alt="QR Code" src="">
+          <img id="qr-code-img" class="qr-preview-img" alt="QR code for your short link">
           <div>
             <div style="font-weight: 600; font-size: 0.95rem; margin-bottom: 4px;">Share via QR Code</div>
             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">Scan to open on any mobile device or download high-res image.</p>
@@ -123,41 +145,30 @@
 
   <!-- Features Grid Section -->
   <section id="features" class="features-section">
-    <h2 class="section-title">Built for speed, simplicity, and scale</h2>
-    <p class="section-subtitle">Everything you need to optimize and track your links in one unified platform.</p>
-
+    <h2 class="section-title">More ways to share</h2>
     <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon-box">⚡</div>
-        <h3 class="feature-title">Lightning-Fast Redirects</h3>
-        <p class="feature-desc">Sub-millisecond latency backed by high-throughput Redis caching and connection pooling.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon-box">📊</div>
-        <h3 class="feature-title">Real-Time Analytics</h3>
-        <p class="feature-desc">Monitor total clicks, unique visitors, devices, operating systems, and referrer channels accurately.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon-box">🏷️</div>
-        <h3 class="feature-title">Custom Branded Aliases</h3>
-        <p class="feature-desc">Create memorable, readable custom links that boost trust and click-through rates.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon-box">🛡️</div>
-        <h3 class="feature-title">Enterprise Security</h3>
-        <p class="feature-desc">Multi-layer SSRF defense, automated phishing domain blacklisting, rate limiting, and visitor privacy.</p>
-      </div>
+      <article class="feature-card">
+        <div class="feature-icon-box"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l5-1L21 7l-4-4L5 15ZM14 6l4 4M5 15l4 4"/></svg></div>
+        <h3 class="feature-title">Custom links</h3>
+        <p class="feature-desc">Choose a name people can remember, like /summer-sale.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon-box"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h6v6H3ZM15 3h6v6h-6ZM3 15h6v6H3ZM15 15h2v2h-2ZM21 15v3M15 21h6"/></svg></div>
+        <h3 class="feature-title">QR codes</h3>
+        <p class="feature-desc">Download a QR code for a menu, poster, or invitation.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon-box"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11h3v9ZM11 20V4h3v16ZM18 20v-7h3v7Z"/></svg></div>
+        <h3 class="feature-title">Click analytics</h3>
+        <p class="feature-desc">See how often people open your links and where they came from.</p>
+      </article>
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="footer" id="about">
     <div class="footer-container">
       <div class="footer-text">
-        © 2026 <strong>Sniply</strong> — Production-ready URL shortener.
+        © 2026 <strong>Sniply</strong>
       </div>
       <div class="footer-links">
         <a href="/index.html">Home</a>

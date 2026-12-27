@@ -69,6 +69,7 @@ function setupShortenerForm() {
     optionsToggle.addEventListener("click", () => {
       optionsPanel.classList.toggle("collapsed");
       const isCollapsed = optionsPanel.classList.contains("collapsed");
+      optionsToggle.setAttribute("aria-expanded", String(!isCollapsed));
       optionsToggle.querySelector(".toggle-icon").textContent = isCollapsed ? "▾" : "▴";
     });
   }
@@ -87,6 +88,7 @@ function setupShortenerForm() {
       const customAlias = document.getElementById("custom-alias-input")?.value.trim() || undefined;
       const expiryDays = document.getElementById("expiry-select")?.value || undefined;
 
+      resultBox.style.display = "none";
       submitBtn.disabled = true;
       submitBtn.innerHTML = `<span>Shortening...</span>`;
 
